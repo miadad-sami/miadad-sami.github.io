@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md Miadad Rafiq Sami — Data Scientist &amp; Analytics</title>
+<meta name="description" content="Md Miadad Rafiq Sami — data scientist and analytics professional working at the intersection of machine intelligence and finance."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#020308;
+  --ice:#6ec8ff; --vio:#9d7bff; --mint:#52e5c2; --amber:#ffb454;
+  --text:#EEF2FB; --muted:#7E8CA8; --muted2:#4E5C78;
+  --glass:rgba(150,180,255,0.035);
+  --border:rgba(150,180,255,0.10);
+  --border2:rgba(110,200,255,0.40);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body::after{content:'';position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");mix-blend-mode:overlay;}
+#scene{position:fixed;inset:0;z-index:0;}
+.fog{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 110% at 50% 0%,transparent 38%,rgba(2,3,8,0.55) 100%);}
+.content{position:relative;z-index:2;}
+
+/* progress bar */
+.prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:80;
+  background:linear-gradient(90deg,var(--ice),var(--vio),var(--mint));transition:width .1s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:24px 52px;transition:all .4s;}
+nav.scrolled{background:rgba(2,3,8,0.6);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:16px 52px;}
+.logo{font-family:'Instrument Serif';font-size:1.55rem;}
+.logo span{color:var(--ice);font-style:italic;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;}
+.nav-links a:hover{color:var(--ice);}
+@media(max-width:780px){.nav-links{display:none;}nav{padding:18px 26px;}}
+
+/* HERO — oversized, confident */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 52px;max-width:1320px;margin:0 auto;position:relative;}
+.hero-tag{font-family:'JetBrains Mono';font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:14px;margin-bottom:34px;opacity:0;animation:rise 1s .2s forwards;}
+.hero-tag::before{content:'';width:46px;height:1px;background:var(--ice);}
+.hero h1{font-family:'Instrument Serif';font-weight:400;font-size:clamp(3.4rem,11vw,9rem);line-height:0.9;letter-spacing:-0.02em;margin-bottom:36px;}
+.hero h1 .g{font-style:italic;background:linear-gradient(115deg,var(--ice),var(--vio) 55%,var(--mint));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h1 .r1{display:block;opacity:0;animation:rise 1.1s .35s forwards;}
+.hero h1 .r2{display:block;opacity:0;animation:rise 1.1s .52s forwards;}
+.hero p.lede{font-size:clamp(1.1rem,1.9vw,1.45rem);color:var(--muted);max-width:50ch;line-height:1.55;margin-bottom:44px;opacity:0;animation:rise 1.1s .68s forwards;}
+.hero p.lede b{color:var(--text);font-weight:500;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:rise 1.1s .82s forwards;}
+.btn{font-family:'Space Grotesk';font-weight:500;font-size:.92rem;letter-spacing:.03em;padding:16px 34px;border-radius:100px;text-decoration:none;transition:all .35s;display:inline-flex;align-items:center;gap:9px;}
+.btn-fill{background:linear-gradient(115deg,var(--ice),var(--vio));color:#04060d;font-weight:600;}
+.btn-fill:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(110,200,255,0.32);}
+.btn-glass{background:var(--glass);border:1px solid var(--border);color:var(--text);backdrop-filter:blur(8px);}
+.btn-glass:hover{border-color:var(--border2);}
+.scroll-cue{position:absolute;bottom:36px;left:52px;font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted2);display:flex;align-items:center;gap:12px;opacity:0;animation:fade 1s 1.3s forwards;}
+.scroll-cue .ln{width:54px;height:1px;background:linear-gradient(90deg,var(--ice),transparent);animation:pulseX 2.4s infinite;}
+
+@keyframes rise{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fade{to{opacity:1;}}
+@keyframes pulseX{0%,100%{opacity:.25;}50%{opacity:1;}}
+
+/* SECTION */
+section.sec{padding:160px 52px;max-width:1320px;margin:0 auto;position:relative;}
+.label{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.label::after{content:'';flex:1;height:1px;background:var(--border);max-width:260px;}
+.title{font-family:'Instrument Serif';font-weight:400;font-size:clamp(2.6rem,6vw,5rem);line-height:1.0;letter-spacing:-0.015em;margin-bottom:56px;}
+.title em{font-style:italic;background:linear-gradient(115deg,var(--ice),var(--vio));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.glass{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);border-radius:18px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:start;}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:42px;}}
+.about-text p{font-size:1.08rem;color:var(--muted);margin-bottom:20px;line-height:1.78;}
+.about-text p b{color:var(--text);font-weight:500;}
+.about-text p .hl{color:var(--ice);}
+.stat-stack{display:flex;flex-direction:column;gap:16px;}
+.stat{padding:26px 30px;border-radius:14px;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(var(--ice),transparent);}
+.stat .n{font-family:'Instrument Serif';font-size:2.8rem;line-height:1;background:linear-gradient(115deg,var(--ice),var(--mint));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat .l{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px;}
+.pcard{padding:36px;border-radius:18px;position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.3,1),border-color .45s,box-shadow .45s;display:flex;flex-direction:column;gap:16px;min-height:270px;}
+.pcard::after{content:'';position:absolute;inset:0;border-radius:18px;opacity:0;transition:opacity .45s;background:radial-gradient(130% 90% at 0% 0%,rgba(110,200,255,0.09),transparent 60%);}
+.pcard:hover{transform:translateY(-8px);border-color:var(--border2);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.pcard:hover::after{opacity:1;}
+.pcard .pnum{position:absolute;top:26px;right:30px;font-family:'Instrument Serif';font-size:3.2rem;color:rgba(150,180,255,0.06);line-height:1;transition:color .4s;}
+.pcard:hover .pnum{color:rgba(110,200,255,0.16);}
+.pstatus{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border:1px solid;border-radius:100px;width:fit-content;}
+.s-live{color:var(--mint);border-color:rgba(82,229,194,0.3);background:rgba(82,229,194,0.05);}
+.s-build{color:var(--ice);border-color:rgba(110,200,255,0.3);background:rgba(110,200,255,0.05);}
+.s-research{color:var(--vio);border-color:rgba(157,123,255,0.3);background:rgba(157,123,255,0.05);}
+.pcard h3{font-family:'Space Grotesk';font-weight:600;font-size:1.2rem;line-height:1.25;}
+.pcard p{font-size:.9rem;color:var(--muted);line-height:1.65;flex:1;}
+.pstack{display:flex;flex-wrap:wrap;gap:6px;}
+.pstack span{font-family:'JetBrains Mono';font-size:.64rem;color:var(--vio);background:rgba(157,123,255,0.07);border:1px solid rgba(157,123,255,0.18);padding:3px 9px;border-radius:5px;}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;}
+.skillcat{padding:30px;border-radius:16px;}
+.skillcat h4{font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ice);margin-bottom:16px;}
+.skillcat h4::before{content:'// ';opacity:.4;}
+.pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{font-family:'JetBrains Mono';font-size:.72rem;padding:5px 11px;border-radius:6px;background:rgba(150,180,255,0.04);border:1px solid var(--border);color:var(--muted);transition:all .2s;}
+.pill:hover{color:var(--ice);border-color:var(--border2);}
+
+/* EXPERIENCE */
+.tl{display:flex;flex-direction:column;}
+.tl-item{display:grid;grid-template-columns:170px 1fr;gap:44px;padding:34px 0;border-bottom:1px solid var(--border);}
+.tl-item:last-child{border-bottom:none;}
+@media(max-width:780px){.tl-item{grid-template-columns:1fr;gap:6px;}}
+.tl-when{font-family:'JetBrains Mono';font-size:.72rem;color:var(--ice);line-height:1.7;}
+.tl-when small{color:var(--muted2);}
+.tl-role{font-family:'Space Grotesk';font-weight:600;font-size:1.14rem;margin-bottom:3px;}
+.tl-org{font-family:'JetBrains Mono';font-size:.74rem;color:var(--muted);margin-bottom:12px;}
+.tl-desc{font-size:.92rem;color:var(--muted);max-width:64ch;}
+
+/* CONTACT */
+.contact{text-align:center;padding:170px 52px;position:relative;}
+.contact .label{justify-content:center;}.contact .label::after{display:none;}
+.contact h2{font-family:'Instrument Serif';font-weight:400;font-size:clamp(3rem,8vw,7rem);line-height:0.98;margin-bottom:28px;}
+.contact h2 em{font-style:italic;background:linear-gradient(115deg,var(--ice),var(--vio),var(--mint));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.contact .sub{font-size:1.12rem;color:var(--muted);max-width:50ch;margin:0 auto 42px;}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+footer{border-top:1px solid var(--border);padding:36px 52px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1320px;margin:0 auto;}
+footer p{font-family:'JetBrains Mono';font-size:.7rem;color:var(--muted2);letter-spacing:.04em;}
+footer .nm{font-family:'Instrument Serif';font-size:.98rem;color:var(--muted);}
+footer .nm span{color:var(--ice);font-style:italic;}
+
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s,transform 1s;}
+.reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+<canvas id="scene"></canvas>
+<div class="fog"></div>
+
+<div class="content">
+
+<nav id="nav">
+  <div class="logo">Miadad<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-tag">Data Scientist · Analytics · Machine Intelligence — Vancouver, BC</div>
+  <h1><span class="r1">I turn <span class="g">data</span> into</span><span class="r2">decisions that <span class="g">move money.</span></span></h1>
+  <p class="lede">I'm <b>Md Miadad Rafiq Sami.</b> For fifteen years I've watched decisions get made — on the call floor, the sales floor, the lending desk, the compliance unit, the balance sheet. Now I build the <b>machine intelligence</b> that makes those decisions sharper, fairer, and faster.</p>
+  <div class="hero-ctas">
+    <a href="#work" class="btn btn-fill">See what I've built →</a>
+    <a href="#contact" class="btn btn-glass">Get in touch</a>
+  </div>
+  <div class="scroll-cue"><span class="ln"></span><span>The story begins below</span></div>
+</header>
+
+<section class="sec" id="about">
+  <div class="label reveal">01 — The Story</div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <h2 class="title">Most analysts learn the data.<br><em>I learned the business first.</em></h2>
+      <p>My path wasn't a straight line — and that's the point. I started on the front line of a telecom giant in Dhaka, learning how millions of customer interactions become data. I moved to Sydney, sold and analyzed on the floor at <b>David Jones</b>, then underwrote loans and chased financial crime at <b>HSBC</b> — building Python models over <b>2M+ transactions</b> while earning a CPA-accredited accounting degree.</p>
+      <p>By the time I reached a <span class="hl">Master's in Applied Machine Intelligence</span>, I wasn't a coder looking for problems. I was someone who had <b>lived the problems</b> — credit, fraud, pricing, operations — and finally had the tools to solve them at scale: deep learning, forecasting, NLP, explainable ML.</p>
+      <p>That's the edge I bring. Plenty of people can train a model. Fewer can tell you <b>which decision it should change, why it matters to the business, and what it costs to get it wrong.</b> I've sat on both sides of that table.</p>
+    </div>
+    <div class="stat-stack reveal">
+      <div class="stat glass"><div class="n">15yr</div><div class="l">Across 4 industries</div></div>
+      <div class="stat glass"><div class="n">2M+</div><div class="l">Transactions modelled</div></div>
+      <div class="stat glass"><div class="n">0.88</div><div class="l">U-Net segmentation IoU</div></div>
+      <div class="stat glass"><div class="n">3.89</div><div class="l">Graduate GPA · MS AI</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="label reveal">02 — The Work</div>
+  <h2 class="title reveal">Proof, not <em>promises.</em></h2>
+  <div class="proj-grid">
+    <div class="pcard glass reveal"><span class="pnum">01</span><span class="pstatus s-research">Deep Learning</span><h3>Brain MRI Tumor Segmentation</h3><p>A U-Net CNN (TensorFlow/Keras) for binary segmentation of brain tumors across 3,929 MRI scans from the TCGA-LGG collection — achieving a mean IoU of 0.88 and 96% classification accuracy with encoder–decoder skip connections.</p><div class="pstack"><span>TensorFlow</span><span>Keras</span><span>U-Net / CNN</span><span>IoU 0.88</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">02</span><span class="pstatus s-live">Live</span><h3>Participedia Capstone — BI &amp; Analytics</h3><p>Interactive Power BI dashboards over a 2,226-case participatory-democracy dataset, paired with Google Analytics engagement analysis (41K+ sessions). Data cleaned in Python &amp; Power Query; surfaced trends, gaps, and AI/NLP recommendations.</p><div class="pstack"><span>Power BI</span><span>Python</span><span>Google Analytics</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">03</span><span class="pstatus s-build">In Progress</span><h3>Credit Risk Scorecard</h3><p>End-to-end credit-risk scorecard on Lending Club data, pairing XGBoost with logistic regression and using SHAP for explainability and transparent feature attribution across borrower segments.</p><div class="pstack"><span>Python</span><span>XGBoost</span><span>SHAP</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">04</span><span class="pstatus s-research">Statistical Analysis</span><h3>Anime Characteristics Analysis</h3><p>Statistical study using hypothesis testing, correlation, and regression to find what drives anime success — surfacing a strong members-to-favorites correlation (r = 0.79) to inform strategic content decisions.</p><div class="pstack"><span>R</span><span>Hypothesis Testing</span><span>Regression</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">05</span><span class="pstatus s-build">In Progress</span><h3>AML Transaction Monitoring</h3><p>Anomaly-detection and transaction-monitoring dashboard inspired by my AML work at HSBC — flagging high-risk patterns while keeping false positives in check.</p><div class="pstack"><span>Python</span><span>Anomaly Detection</span><span>Power BI</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">06</span><span class="pstatus s-live">Live</span><h3>EA FC24 Player Analytics</h3><p>Interactive R/Shiny dashboard exploring player ratings, attributes, and value across the EA FC24 dataset — a sprawling dataset turned into a navigable story.</p><div class="pstack"><span>R</span><span>R Shiny</span><span>Data Viz</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">07</span><span class="pstatus s-live">Live</span><h3>Video Game Sales Analysis</h3><p>Analysis of global video game sales — uncovering trends across platforms, genres, and regions, with clear visual narratives for non-technical readers.</p><div class="pstack"><span>Python</span><span>pandas</span><span>Visualization</span></div></div>
+    <div class="pcard glass reveal"><span class="pnum">08</span><span class="pstatus s-build">In Progress</span><h3>BC Financial Wellness Index</h3><p>A composite index measuring financial wellbeing across British Columbia — blending public data sources into a single, interpretable indicator.</p><div class="pstack"><span>Python</span><span>Index Design</span><span>Tableau</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="label reveal">03 — Capabilities</div>
+  <h2 class="title reveal">The <em>toolkit.</em></h2>
+  <div class="skill-grid">
+    <div class="skillcat glass reveal"><h4>Languages &amp; ML</h4><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">R</span><span class="pill">scikit-learn</span><span class="pill">XGBoost</span><span class="pill">Random Forest</span><span class="pill">TensorFlow</span><span class="pill">Keras</span></div></div>
+    <div class="skillcat glass reveal"><h4>Modelling &amp; Methods</h4><div class="pills"><span class="pill">Deep Learning (CNN / U-Net)</span><span class="pill">Forecasting</span><span class="pill">Anomaly Detection</span><span class="pill">NLP</span><span class="pill">SHAP</span><span class="pill">Hypothesis Testing</span><span class="pill">Regression</span></div></div>
+    <div class="skillcat glass reveal"><h4>BI &amp; Cloud</h4><div class="pills"><span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">R Shiny</span><span class="pill">Google Analytics</span><span class="pill">GCP</span><span class="pill">Spark</span><span class="pill">Docker</span><span class="pill">Git</span></div></div>
+    <div class="skillcat glass reveal"><h4>Finance &amp; Compliance</h4><div class="pills"><span class="pill">AML</span><span class="pill">KYC</span><span class="pill">AUSTRAC</span><span class="pill">FINTRAC</span><span class="pill">Credit Analysis</span><span class="pill">FP&amp;A</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="label reveal">04 — The Journey</div>
+  <h2 class="title reveal">Every role taught me<br><em>how decisions get made.</em></h2>
+  <div class="tl">
+    <div class="tl-item reveal"><div class="tl-when">2025 — Present<br><small>Vancouver</small></div><div><div class="tl-role">Data Scientist / Analytics Consultant</div><div class="tl-org">Independent</div><div class="tl-desc">Building credit-risk, fraud, and forecasting models in Python; designing dashboards and model-evaluation frameworks for clients across finance and operations.</div></div></div>
+    <div class="tl-item reveal"><div class="tl-when">2024<br><small>Vancouver</small></div><div><div class="tl-role">Data Scientist (Co-op)</div><div class="tl-org">Northeastern University · Industry Partners</div><div class="tl-desc">Delivered applied ML and deep-learning projects with industry partners; conducted NLP and statistical research with a focus on reproducibility and clear communication.</div></div></div>
+    <div class="tl-item reveal"><div class="tl-when">2018 — 2019<br><small>Sydney</small></div><div><div class="tl-role">AML / Financial Crime Analyst</div><div class="tl-org">HSBC Bank Australia</div><div class="tl-desc">Built Python &amp; SQL anomaly-detection models on 2M+ transactions, improving detection accuracy 23% and reducing false positives 30% under AUSTRAC regulatory standards.</div></div></div>
+    <div class="tl-item reveal"><div class="tl-when">2016 — 2018<br><small>Sydney</small></div><div><div class="tl-role">Personal Banking Consultant &amp; Lending Underwriter</div><div class="tl-org">HSBC Bank Australia</div><div class="tl-desc">Underwrote lending, processed wire settlements, and performed KYC and credit risk assessment for a diverse retail banking portfolio.</div></div></div>
+    <div class="tl-item reveal"><div class="tl-when">2014 — 2018<br><small>Sydney</small></div><div><div class="tl-role">Financial &amp; Sales Analyst</div><div class="tl-org">David Jones</div><div class="tl-desc">Investigated financial discrepancies recovering $1.2M in losses, and built SQL-based fraud-detection tooling that reduced false positives by 30% while sharpening operational reporting.</div></div></div>
+    <div class="tl-item reveal"><div class="tl-when">2010 — 2013<br><small>Dhaka</small></div><div><div class="tl-role">Customer Manager</div><div class="tl-org">Grameenphone (Telenor Group)</div><div class="tl-desc">Managed high-volume customer operations in a data-rich telecom environment, consistently ranking top of team on service quality.</div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="label reveal">05 — Contact</div>
+  <h2 class="reveal">Let's build something<br>worth <em>deciding on.</em></h2>
+  <p class="sub reveal">Open to data science, analytics, model risk, and quantitative roles across British Columbia and remote.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:Miadad.sami@gmail.com" class="btn btn-fill">Miadad.sami@gmail.com</a>
+    <a href="https://linkedin.com/in/md-miadad-rafiq-sami-87760859" target="_blank" rel="noopener" class="btn btn-glass">LinkedIn →</a>
+  </div>
+</section>
+
+<footer>
+  <p class="nm">Md Miadad Rafiq <span>Sami</span></p>
+  <p>© 2026 · Built in Vancouver, BC</p>
+</footer>
+
+</div>
+
+<script>
+const nav=document.getElementById('nav'), prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',scrollY>50);
+  const max=document.body.scrollHeight-innerHeight;
+  prog.style.width=(scrollY/(max||1)*100)+'%';
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Cinematic scroll-reactive 3D core (pure canvas) ===== */
+(function(){
+  const canvas=document.getElementById('scene'), ctx=canvas.getContext('2d');
+  let W,H,DPR=Math.min(devicePixelRatio||1,2);
+  function resize(){W=canvas.width=innerWidth*DPR;H=canvas.height=innerHeight*DPR;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';}
+  resize();addEventListener('resize',resize);
+
+  // Icosahedron
+  const t=(1+Math.sqrt(5))/2;
+  let V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
+  const R=4.2; V=V.map(p=>{const l=Math.hypot(...p);return p.map(v=>v/l*R);});
+  const E=[[0,1],[0,5],[0,7],[0,10],[0,11],[1,5],[1,7],[1,8],[1,9],[2,3],[2,4],[2,6],[2,10],[2,11],[3,4],[3,6],[3,8],[3,9],[4,5],[4,9],[4,11],[5,9],[5,11],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],[10,11]];
+  // octahedron core
+  const RC=1.9, OV=[[RC,0,0],[-RC,0,0],[0,RC,0],[0,-RC,0],[0,0,RC],[0,0,-RC]];
+  const OE=[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]];
+  // each icosahedron vertex gets a "dispersed" target (explodes outward) for morphing
+  const DISP=V.map(p=>{const r=10+Math.random()*10,th=Math.random()*6.28,ph=Math.acos(2*Math.random()-1);return [r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph)];});
+  // particle field
+  const NP=300,P=[];
+  for(let i=0;i<NP;i++){const r=8+Math.random()*15,th=Math.random()*6.28,ph=Math.acos(2*Math.random()-1);P.push([r*Math.sin(ph)*Math.cos(th),r*Math.sin(ph)*Math.sin(th),r*Math.cos(ph)]);}
+  const RING=[],RING2=[],RN=120;
+  for(let i=0;i<RN;i++){const a=i/RN*6.28;RING.push([Math.cos(a)*6.2,0,Math.sin(a)*6.2]);RING2.push([Math.cos(a)*7.8,Math.sin(a)*7.8,0]);}
+
+  function rot(p,ax,ay){let[x,y,z]=p;let c=Math.cos(ay),s=Math.sin(ay);let x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(ax);s=Math.sin(ax);return[x1,y*c-z1*s,y*s+z1*c];}
+  const FOV=620;
+  // animated camera params (driven by scroll)
+  let OX=0, camZ=24, sc1=1.7;
+  function proj(p,ox){const z=p[2]+camZ;const sc=FOV/z;return[W/2+ox+p[0]*sc*DPR*sc1,H/2+p[1]*sc*DPR*sc1,Math.max(0,Math.min(1,(40-z)/40))];}
+
+  // section-driven state
+  let scrollN=0, target={ox:0, camZ:18, disperse:0, hueShift:0}, cur={ox:0, camZ:18, disperse:0, hueShift:0};
+  let pulse=0; // hover pulse
+  function computeTargets(){
+    const max=document.body.scrollHeight-innerHeight;
+    scrollN=Math.max(0,Math.min(1,scrollY/(max||1)));
+    // 5 phases across scroll
+    const sections=5, ph=scrollN*sections;
+    // hero(0): centered large. about(1): shift right, mid. work(2): disperse to cloud. skills(3): reform small left. exp(4): reform. contact(5): center pull.
+    if(innerWidth>900){
+      target.ox = Math.sin(scrollN*Math.PI*1.2)* (innerWidth*0.26) *DPR; // sweeps across
+    } else target.ox=0;
+    target.camZ = 16 + scrollN*10;            // recede as you scroll
+    target.disperse = Math.max(0, Math.min(1, (ph-1.5)*0.7)) * (1-Math.max(0,(ph-3)))* (ph<3?1:0) ; // explode around "work", reform after
+    if(ph>=3) target.disperse = Math.max(0, 0.6 - (ph-3)*0.5); // reforming
+    target.disperse = Math.max(0,Math.min(1,target.disperse));
+    target.hueShift = scrollN; // 0..1 across palette
+  }
+  addEventListener('scroll',computeTargets); computeTargets();
+
+  // hover pulse from project cards
+  document.querySelectorAll('.pcard').forEach(c=>c.addEventListener('mouseenter',()=>{pulse=1;}));
+
+  function lerp(a,b,t){return a+(b-a)*t;}
+  // palette interpolation: ice -> violet -> mint -> amber
+  const STOPS=[[110,200,255],[157,123,255],[82,229,194],[255,180,84]];
+  function pal(t){t=Math.max(0,Math.min(0.999,t));const f=t*(STOPS.length-1),i=Math.floor(f),fr=f-i;const a=STOPS[i],b=STOPS[i+1];return [Math.round(lerp(a[0],b[0],fr)),Math.round(lerp(a[1],b[1],fr)),Math.round(lerp(a[2],b[2],fr))];}
+  function rgba(c,a){return`rgba(${c[0]},${c[1]},${c[2]},${a})`;}
+
+  const t0=performance.now();
+  let mx=0,my=0,tmx=0,tmy=0;
+  addEventListener('mousemove',e=>{tmx=e.clientX/innerWidth-0.5;tmy=e.clientY/innerHeight-0.5;});
+
+  function frame(now){
+    const tm=(now-t0)/1000;
+    mx+=(tmx-mx)*0.05; my+=(tmy-my)*0.05;
+    // ease camera state
+    cur.ox=lerp(cur.ox,target.ox,0.06);
+    cur.camZ=lerp(cur.camZ,target.camZ,0.06);
+    cur.disperse=lerp(cur.disperse,target.disperse,0.05);
+    cur.hueShift=lerp(cur.hueShift,target.hueShift,0.05);
+    camZ=cur.camZ; OX=cur.ox;
+    pulse*=0.94; // decay
+
+    ctx.clearRect(0,0,W,H);
+    const ay=tm*0.13+mx*0.9, ax=tm*0.06+my*0.5;
+    const breathe=1+Math.sin(tm*0.8)*0.02 + pulse*0.06;
+    const mainC=pal(cur.hueShift);
+    const coreC=pal(Math.min(0.999,cur.hueShift+0.25));
+    const fieldC=pal(Math.max(0,cur.hueShift-0.1));
+
+    // particle field + constellation
+    const pp=[];
+    for(let i=0;i<P.length;i++){const rp=rot(P[i],ax*0.3,tm*0.03+mx*0.3);const pr=proj(rp,0);if(pr[2]<=0)continue;pp.push(pr);
+      ctx.beginPath();ctx.arc(pr[0],pr[1],Math.max(0.4,pr[2]*0.9*DPR),0,7);ctx.fillStyle=rgba(fieldC,pr[2]*0.28);ctx.fill();}
+    const LINK=130*DPR;
+    for(let i=0;i<pp.length;i++)for(let j=i+1;j<pp.length;j++){const dx=pp[i][0]-pp[j][0],dy=pp[i][1]-pp[j][1],d=dx*dx+dy*dy;if(d<LINK*LINK){const a=(1-Math.sqrt(d)/LINK)*0.09*Math.min(pp[i][2],pp[j][2]);if(a>0.003){ctx.beginPath();ctx.moveTo(pp[i][0],pp[i][1]);ctx.lineTo(pp[j][0],pp[j][1]);ctx.strokeStyle=rgba(fieldC,a);ctx.lineWidth=0.5*DPR;ctx.stroke();}}}
+
+    // rings (fade out as disperse increases)
+    const ringOp=(1-cur.disperse);
+    [[RING,0.6,coreC,0.30],[RING2,-0.4,mainC,0.16]].forEach(([arr,rx,col,op])=>{
+      ctx.beginPath();
+      for(let i=0;i<arr.length;i++){const rp=rot(arr[i].map(v=>v*breathe),ax+rx,ay+tm*0.2);const pr=proj(rp,OX);if(i===0)ctx.moveTo(pr[0],pr[1]);else ctx.lineTo(pr[0],pr[1]);}
+      ctx.closePath();ctx.strokeStyle=rgba(col,op*ringOp);ctx.lineWidth=1.1*DPR;ctx.stroke();
+    });
+
+    // icosahedron — vertices morph toward dispersed targets
+    const dz=cur.disperse;
+    const MV=V.map((p,idx)=>{const tgt=DISP[idx];return [lerp(p[0],tgt[0],dz),lerp(p[1],tgt[1],dz),lerp(p[2],tgt[2],dz)];});
+    const PV=MV.map(p=>proj(rot(p.map(v=>v*breathe),ax,ay),OX));
+    const edgeOp=(1-dz*0.85);
+    const pp2=0.35+Math.sin(tm*1.2)*0.1 + pulse*0.4;
+    for(const[a,b]of E){const pa=PV[a],pb=PV[b];const depth=(pa[2]+pb[2])/2;ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.strokeStyle=rgba(mainC,Math.max(0.06,Math.min(0.6,depth*0.6))*pp2*2.4*edgeOp);ctx.lineWidth=Math.max(0.5,depth*1.4)*DPR;ctx.stroke();}
+    for(const pv of PV){const a=Math.max(0.1,Math.min(0.95,pv[2]));const rad=Math.max(1.4,pv[2]*3.2)*DPR;const g=ctx.createRadialGradient(pv[0],pv[1],0,pv[0],pv[1],rad*3);g.addColorStop(0,rgba(coreC,a*(0.6+pulse)));g.addColorStop(1,rgba(coreC,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(pv[0],pv[1],rad*3,0,7);ctx.fill();ctx.beginPath();ctx.arc(pv[0],pv[1],rad*0.6,0,7);ctx.fillStyle=rgba(coreC,a);ctx.fill();}
+
+    // inner octahedron core counter-rotating (shrinks as disperse rises)
+    const coreScale=(1-dz)*breathe;
+    const OPV=OV.map(p=>proj(rot(p.map(v=>v*coreScale),-ax*1.6,-ay*1.4),OX));
+    if(coreScale>0.05){
+      for(const[a,b]of OE){const pa=OPV[a],pb=OPV[b];const depth=(pa[2]+pb[2])/2;ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.strokeStyle=rgba(coreC,Math.max(0.1,Math.min(0.7,depth*0.7))*pp2*2.2);ctx.lineWidth=Math.max(0.5,depth*1.2)*DPR;ctx.stroke();}
+      const cc=proj([0,0,0],OX);const cg=ctx.createRadialGradient(cc[0],cc[1],0,cc[0],cc[1],70*DPR);cg.addColorStop(0,rgba(coreC,(0.16+pulse*0.2)*coreScale));cg.addColorStop(1,rgba(coreC,0));ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cc[0],cc[1],70*DPR,0,7);ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
